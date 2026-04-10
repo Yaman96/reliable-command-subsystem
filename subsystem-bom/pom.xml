@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.yaman.reliable.subsystem</groupId>
+    <artifactId>subsystem-bom</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>subsystem-bom</name>
+    <description>Bill of materials for Reliable Command Subsystem modules</description>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>subsystem-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>task-queue-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>task-queue-jpa</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>task-queue-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>outbox-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>outbox-jpa</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>outbox-bridge-kafka</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>outbox-bridge-rabbit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>outbox-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>subsystem-testkit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>1.20.4</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

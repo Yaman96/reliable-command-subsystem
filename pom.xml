@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.yaman.reliable.subsystem</groupId>
+    <artifactId>reliable-command-subsystem</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Reliable Command Subsystem</name>
+    <description>Task queue and transactional outbox for Spring Boot 3</description>
+
+    <modules>
+        <module>subsystem-bom</module>
+        <module>subsystem-core</module>
+        <module>task-queue-core</module>
+        <module>task-queue-jpa</module>
+        <module>task-queue-spring-boot-starter</module>
+        <module>outbox-core</module>
+        <module>outbox-jpa</module>
+        <module>outbox-bridge-kafka</module>
+        <module>outbox-bridge-rabbit</module>
+        <module>outbox-spring-boot-starter</module>
+        <module>subsystem-testkit</module>
+        <module>subsystem-docs</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <subsystem.version>${project.version}</subsystem.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.yaman.reliable.subsystem</groupId>
+                <artifactId>subsystem-bom</artifactId>
+                <version>${subsystem.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <release>${java.version}</release>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
